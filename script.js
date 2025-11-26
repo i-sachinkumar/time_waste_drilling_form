@@ -140,6 +140,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 .finally(() => {
                     hideLoader();
                 });
+
+            
+            showLoader();
+            fetch(`https://redash.box8.co.in/api/queries/39249/results.json?api_key=s8c8uqaXmHb1WptjMYOAlGVBootj5j1NBwuF7KJz&p_outlet=${selectedOutlet}`)
+                .then(response => response.json())
+                .then(data => {
+                    const rows = data.query_result.data.rows;
+                    console.log(rows)
+                    if (rows && rows.length > 0) {
+                        const details = rows[0];
+                        console.log(details)
+                        document.getElementById('overall_time_waste').textContent = details.time_waste_percentage || '-';
+                    } else {
+                        // reset/hide if no data
+                    }
+                })
+                .catch(error => console.error('Error fetching tracking ID data:', error))
+                .finally(() => {
+                    hideLoader();
+                });
+
         } else {
             outletDataContainer.classList.add('hidden');
         }
