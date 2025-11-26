@@ -1,0 +1,297 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    margin: 0;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #008080; /* Teal */
+    color: #ffffff;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    /* Make the header sticky */
+    position: sticky;
+    top: 0;
+    z-index: 100; /* Ensure it stays on top of other content */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+}
+
+.dropdown-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #009688; /* Lighter Teal for labels */
+}
+
+select {
+    padding: 12px;
+    min-width: 200px;
+    background-color: #2c2c2c;
+    color: #e0e0e0;
+    border: 2px solid #555;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+select:hover {
+    border-color: #777;
+}
+
+select:focus {
+    outline: none;
+    border-color: #008080; /* Teal focus */
+    box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.5);
+}
+
+select:disabled {
+    background-color: #222;
+    color: #666;
+    cursor: not-allowed;
+    border-color: #444;
+}
+
+select option {
+    background-color: #2c2c2c;
+    color: #e0e0e0;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 520px) {
+    .container {
+        flex-direction: column;
+        align-items: stretch; /* Make dropdowns take full width */
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+/* Specific styles for the outlet data container to stack items vertically */
+#outlet-data-container {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.data-display {
+    background-color: #2c2c2c;
+    border-radius: 5px;
+    border: 2px solid #555;
+    flex-grow: 1;
+}
+
+.data-display .outlet_lavel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+
+
+.data-display p {
+    margin: 0 0 10px 0;
+}
+
+.data-display span {
+    font-weight: bold;
+    color: #00bfa5; /* Brighter Teal for data */
+}
+
+/* New styles for the data table structure */
+.data-table {
+    background-color: #2c2c2c;
+    border-radius: 5px;
+    border: 2px solid #555;
+    width: 100%; /* Ensure table takes full width of its container */
+    border-collapse: collapse; /* Collapse borders for a cleaner look */
+}
+
+.data-table th, .data-table td {
+    text-align: left;
+    padding: 12px 15px;
+    /* Add border to all sides for gridlines */
+    border: 1px solid #444;
+}
+
+.data-table th{
+    text-align: center;
+}
+
+/* Style for the "key" cells in the table body (e.g., "Wait Time") */
+.data-table tbody td:nth-child(odd) {
+    font-weight: bold;
+    color: #009688; /* Lighter Teal for keys */
+}
+
+/* Style for the "value" cells in the table body (e.g., the data) */
+.data-table tbody td:nth-child(even) {
+    color: #cdcdcd; /* White/light grey for data */
+}
+
+.data-table th {
+    background-color: #008080; /* Teal */
+}
+
+/**
+.data-table tr:last-child td {
+     This is no longer needed with the full border approach 
+}
+*/
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.data-row + .data-row {
+    border-top: 1px solid #444; /* Separator for multiple rows */
+}
+
+.cell_key {
+    background-color: teal;
+    font-weight: bold;
+    color: white;
+    padding: 5px 1rem;
+}
+.cell_value {
+    align-items: center;
+    padding: 5px 2rem;
+}
+
+.service-data {
+    display: flex;
+}
+.service-data.hidden {
+    display: none;
+}
+
+.table-container {
+    padding: 5px;
+}
+
+/* Style for static data display boxes to look like dropdowns */
+.data-box {
+    padding: 9px 12px;
+    min-width: 200px;
+    background-color: #2c2c2c;
+    color: #cdcdcd;
+    border: 2px solid #555;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Container to align multiple dropdowns/controls horizontally */
+.horizontal-controls {
+    display: flex;
+    flex-direction: row;
+    gap: 20px; /* Adds space between the controls */
+    align-items: flex-start; /* Aligns items to the top */
+}
+
+/* Central loader overlay */
+#loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it's on top of everything */
+}
+#loader-overlay.hidden {
+    display: none
+}
+
+/* Loader animation */
+.loader {
+    border: 4px solid #f3f3f3; /* Light grey */
+    border-top: 4px solid #008080; /* Teal */
+    border-radius: 50%;
+    /* Make the central loader bigger */
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Submit Button Styles */
+.submit-btn {
+    background-color: #008080; /* Teal */
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #009688; /* Lighter Teal on hover */
+    transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+/* Form Status Message Styles */
+.form-status {
+    padding: 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.form-success {
+    background-color: #1a3c32; /* Dark Green background */
+    color: #a5d6a7; /* Light Green text */
+}
+
+.form-error {
+    background-color: #4c2121; /* Dark Red background */
+    color: #ef9a9a; /* Light Red text */
+}
+
+/* Style for the link inside the success message */
+.form-success a {
+    color: #c8ffff; /* A slightly brighter teal/cyan for visibility */
+    text-decoration: underline;
+}
+
+/* Style for invalid form fields during validation */
+.invalid-field {
+    border-color: #ef5350 !important; /* A bright red color */
+    box-shadow: 0 0 0 3px rgba(239, 83, 80, 0.5) !important;
+}
